@@ -1,4 +1,4 @@
-const V = "att-kitob-v2";
+const V = "att-kitob-v3";
 const FILES = ["./", "./index.html", "./manifest.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
