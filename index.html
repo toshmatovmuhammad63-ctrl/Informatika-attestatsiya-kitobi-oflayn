@@ -160,7 +160,7 @@ h4{margin:22px 0 4px;font-size:19px}
   figure,.tq,pre,table{break-inside:avoid}
   h2,h3,h4{break-after:avoid}
 }
-</style>
+#vbar,#vdlg,.vlink,.vbtn,.gwrap,.gbtn{display:none!important}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b3288">
@@ -32018,25 +32018,6 @@ function btn(label, aria) {
   return b;
 }
 function init() {
-  for (const ch of document.querySelectorAll("section.chap")) {
-    if (ch.id === "test") continue;
-    const h = ch.querySelector(".chead > div") || ch.querySelector(".chead");
-    const name = (ch.querySelector(".chead h2") || {}).textContent || "";
-    if (!h) continue;
-    const b = btn("Bobni tinglash", name + " bobini ovozda tinglash");
-    b.addEventListener("click", () => start(ch, name));
-    h.append(b, gBtn(ch, name));
-  }
-  for (const s of document.querySelectorAll(READ_SEC)) {
-    const h3 = s.querySelector(":scope > h3");
-    if (!h3) continue;
-    const name = h3.textContent.trim();
-    const b = btn("Tinglash", name + " qismini tinglash");
-    b.addEventListener("click", () => { const ch = s.closest("section.chap"); start(s, ((ch && ch.querySelector(".chead h2") || {}).textContent || "") + ": " + name); });
-    h3.after(b, gBtn(s, name));
-  }
-  const toc = document.querySelector("nav.toc");
-  if (toc) { const a = document.createElement("a"); a.href = "#"; a.className = "vlink"; a.textContent = "Ovoz"; a.addEventListener("click", e => { e.preventDefault(); openDialog(); }); toc.prepend(a); }
   $("vrate").value = String(cfg.rate || 1);
   $("vrate").addEventListener("change", e => { cfg.rate = +e.target.value; saveCfg(); if (playing) { ci = 0; speakNow(); } });
   $("vplay").addEventListener("click", () => { if (playing) { playing = false; token++; synth.cancel(); } else { playing = true; if (qi >= Q.length) qi = 0; ci = 0; speakNow(); } setPlayIcon(); });

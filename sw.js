@@ -1,4 +1,4 @@
-const V = "att-kitob-v8";
+const V = "att-kitob-v9";
 const AUD = "att-audio-v1";
 const FILES = ["./", "./index.html", "./bazasi.html", "./manifest.json"];
 self.addEventListener("install", e => {
