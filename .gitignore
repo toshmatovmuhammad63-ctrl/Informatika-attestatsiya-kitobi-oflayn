@@ -1,0 +1,3 @@
+audio/*
+!audio/kirish.mp3
+!audio/m1.mp3

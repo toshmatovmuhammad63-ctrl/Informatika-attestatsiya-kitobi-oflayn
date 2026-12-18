@@ -1,5 +1,5 @@
-const V = "att-kitob-v9";
-const AUD = "att-audio-v1";
+const V = "att-kitob-demo-v10";
+const AUD = "att-audio-demo-v1";
 const FILES = ["./", "./index.html", "./bazasi.html", "./manifest.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
